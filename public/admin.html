@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>لوحة الإدارة | مـبـادرة خـلاصــه عـلـم</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-brand">
+    <div class="brand-icon">⚙️</div>
+    <span>لوحة الإدارة</span>
+  </div>
+  <div class="navbar-actions">
+    <a href="index.html" class="btn btn-secondary btn-sm">← الموقع</a>
+    <button class="btn btn-secondary btn-sm" id="logout-btn" onclick="logout()">🚪 خروج</button>
+    <button class="theme-toggle" title="تبديل المظهر">☀️</button>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+  <div class="container" style="padding-top:2rem;padding-bottom:4rem;">
+
+    <!-- ─── Welcome Bar ──────────────────────────────── -->
+    <div style="display:flex;align-items:center;justify-content:space-between;
+                background:var(--bg-card);border:1px solid var(--border);
+                border-radius:var(--radius-lg);padding:1.25rem 1.5rem;
+                margin-bottom:2rem;gap:1rem;flex-wrap:wrap;">
+      <div>
+        <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.2rem;">مرحباً بك</div>
+        <div style="font-weight:700;font-size:1.1rem;" id="admin-username">المشرف</div>
+      </div>
+      <div style="display:flex;gap:2rem;flex-wrap:wrap;">
+        <div class="stat-item"><span class="stat-number" id="total-content">—</span><span class="stat-label">إجمالي المحتوى</span></div>
+        <div class="stat-item"><span class="stat-number" id="total-downloads">—</span><span class="stat-label">إجمالي التحميلات</span></div>
+      </div>
+    </div>
+
+    <div class="admin-layout">
+
+      <!-- ─── Sidebar ────────────────────────────────── -->
+      <aside class="admin-sidebar">
+        <div style="font-size:0.75rem;font-weight:600;color:var(--text-muted);
+                    text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.75rem;">
+          التنقل
+        </div>
+        <ul class="admin-nav">
+          <li><a href="#upload-section"  class="active" onclick="showPanel('upload')">📤 رفع محتوى جديد</a></li>
+          <li><a href="#manage-section"  onclick="showPanel('manage')">📋 إدارة المحتوى</a></li>
+          <li><a href="#stats-section"   onclick="showPanel('stats')">📊 الإحصاءات</a></li>
+        </ul>
+
+        <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);">
+          <div style="font-size:0.75rem;font-weight:600;color:var(--text-muted);
+                      text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.75rem;">
+            روابط سريعة
+          </div>
+          <ul class="admin-nav">
+            <li><a href="summaries.html" target="_blank">📄 الملخصات</a></li>
+            <li><a href="tips.html"      target="_blank">💡 النصائح</a></li>
+            <li><a href="methods.html"   target="_blank">🧠 طرق الدراسة</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- ─── Main Content ───────────────────────────── -->
+      <div class="admin-content-area">
+
+        <!-- Upload Panel -->
+        <div class="admin-panel" id="upload-section">
+          <h2 class="admin-panel-title">📤 رفع محتوى جديد</h2>
+
+          <div id="upload-success" style="display:none;padding:0.75rem 1rem;
+               background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.3);
+               border-radius:var(--radius-md);color:#6ee7b7;font-size:0.875rem;
+               margin-bottom:1.25rem;"></div>
+
+          <div id="upload-error" style="display:none;padding:0.75rem 1rem;
+               background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.3);
+               border-radius:var(--radius-md);color:#fca5a5;font-size:0.875rem;
+               margin-bottom:1.25rem;"></div>
+
+          <div id="upload-form">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+              <div class="form-group" style="grid-column:1/-1;">
+                <label class="form-label">العنوان <span style="color:var(--danger)">*</span></label>
+                <input type="text" class="form-control" id="up-title" placeholder="مثال: ملخص الفيزياء الفصل الأول"/>
+              </div>
+
+              <div class="form-group" style="grid-column:1/-1;">
+                <label class="form-label">الوصف <span style="color:var(--danger)">*</span></label>
+                <textarea class="form-control" id="up-desc" rows="3"
+                          placeholder="وصف مختصر للمحتوى..."></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">النوع <span style="color:var(--danger)">*</span></label>
+                <select class="form-select" id="up-type">
+                  <option value="">— اختر النوع —</option>
+                  <option value="summary">📄 ملخص</option>
+                  <option value="tip">💡 نصيحة</option>
+                  <option value="method">🧠 طريقة دراسة</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">التخصص <span style="color:var(--danger)">*</span></label>
+                <select class="form-select" id="up-category">
+                  <option value="">— اختر التخصص —</option>
+                  <option value="scientific">🔬 علمي</option>
+                  <option value="literary">📖 أدبي</option>
+                  <option value="general">🌐 عام</option>
+                </select>
+              </div>
+
+              <div class="form-group" style="grid-column:1/-1;">
+                <label class="form-label">الملف (اختياري)</label>
+                <div class="upload-zone" id="drop-zone" onclick="document.getElementById('up-file').click()">
+                  <span class="icon">📁</span>
+                  <p id="drop-text">انقر أو اسحب ملفاً هنا</p>
+                  <small>يُسمح بـ PDF والصور فقط | الحد الأقصى 20 ميجابايت</small>
+                </div>
+                <input type="file" id="up-file" accept=".pdf,image/*" style="display:none"
+                       onchange="handleFileSelect(this)"/>
+                <div style="font-size:0.8rem;color:var(--accent-light);margin-top:0.4rem;"
+                     id="file-name-display"></div>
+              </div>
+            </div>
+
+            <div class="upload-progress" id="upload-progress">
+              <div class="upload-progress-bar" id="progress-bar"></div>
+            </div>
+
+            <button class="btn btn-primary" style="margin-top:1rem;" id="submit-upload"
+                    onclick="handleUpload()">
+              📤 رفع المحتوى
+            </button>
+          </div>
+        </div>
+
+        <!-- Manage Panel -->
+        <div class="admin-panel" id="manage-section">
+          <div style="display:flex;align-items:center;justify-content:space-between;
+                      margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--border);">
+            <h2 class="admin-panel-title" style="margin:0;border:none;padding:0;">
+              📋 إدارة المحتوى
+            </h2>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <select class="filter-select" id="admin-filter-type" onchange="loadAdminContent()"
+                      style="font-size:0.8rem;padding:0.4rem 0.8rem;">
+                <option value="">جميع الأنواع</option>
+                <option value="summary">ملخص</option>
+                <option value="tip">نصيحة</option>
+                <option value="method">طريقة دراسة</option>
+              </select>
+              <button class="btn btn-secondary btn-sm" onclick="loadAdminContent()">🔄 تحديث</button>
+            </div>
+          </div>
+          <div id="admin-content-table">
+            <div class="loading-overlay"><div class="spinner spinner-lg"></div></div>
+          </div>
+        </div>
+
+        <!-- Stats Panel -->
+        <div class="admin-panel" id="stats-section">
+          <h2 class="admin-panel-title">📊 الإحصاءات</h2>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;"
+               id="stats-grid">
+            <div class="loading-overlay"><div class="spinner"></div></div>
+          </div>
+        </div>
+
+      </div><!-- /admin-content-area -->
+    </div><!-- /admin-layout -->
+  </div>
+</div>
+
+<footer class="footer">
+  <p>© 2025 لوحة إدارة منصة طلاب الثاني عشر — سلطنة عُمان 🇴🇲</p>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+  // ─── Guard: redirect if not logged in ─────────────────
+  document.addEventListener('DOMContentLoaded', async () => {
+    const valid = await Auth.verify();
+    if (!valid) {
+      Toast.error('يجب تسجيل الدخول أولاً');
+      setTimeout(() => window.location.href = 'login.html', 1000);
+      return;
+    }
+    // Show username
+    const payload = JSON.parse(atob(Auth.getToken().split('.')[1]));
+    document.getElementById('admin-username').textContent = payload.username || 'المشرف';
+
+    loadAdminContent();
+    loadAdminStats();
+  });
+
+  // ─── Panel Navigation ──────────────────────────────────
+  function showPanel(name) {
+    document.querySelectorAll('.admin-nav a').forEach(a => a.classList.remove('active'));
+    event.target.classList.add('active');
+    // Scroll to section
+    const sections = { upload: 'upload-section', manage: 'manage-section', stats: 'stats-section' };
+    document.getElementById(sections[name])?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // ─── File select display ───────────────────────────────
+  function handleFileSelect(input) {
+    const file = input.files[0];
+    if (file) {
+      document.getElementById('drop-text').textContent     = file.name;
+      document.getElementById('file-name-display').textContent = `✅ تم الاختيار: ${file.name} (${(file.size/1024/1024).toFixed(2)} MB)`;
+    }
+  }
+
+  // Drag and drop
+  const dropZone = document.getElementById('drop-zone');
+  dropZone?.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+  dropZone?.addEventListener('dragleave', ()  => dropZone.classList.remove('drag-over'));
+  dropZone?.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropZone.classList.remove('drag-over');
+    const file = e.dataTransfer.files[0];
+    if (file) {
+      const input = document.getElementById('up-file');
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      input.files = dt.files;
+      handleFileSelect(input);
+    }
+  });
+
+  // ─── Upload Handler ────────────────────────────────────
+  async function handleUpload() {
+    const title    = document.getElementById('up-title').value.trim();
+    const desc     = document.getElementById('up-desc').value.trim();
+    const type     = document.getElementById('up-type').value;
+    const category = document.getElementById('up-category').value;
+    const file     = document.getElementById('up-file').files[0];
+
+    // Validation
+    if (!title || !desc || !type || !category) {
+      showUploadMsg('error', 'يرجى ملء جميع الحقول المطلوبة');
+      return;
+    }
+
+    const btn = document.getElementById('submit-upload');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> جاري الرفع...';
+
+    // Show progress
+    const progressEl = document.getElementById('upload-progress');
+    const progressBar = document.getElementById('progress-bar');
+    progressEl.style.display = 'block';
+    progressBar.style.width  = '30%';
+
+    const formData = new FormData();
+    formData.append('title', title);
+    formData.append('description', desc);
+    formData.append('type', type);
+    formData.append('category', category);
+    if (file) formData.append('file', file);
+
+    try {
+      progressBar.style.width = '70%';
+      const res = await API.uploadForm('/api/upload', formData);
+      progressBar.style.width = '100%';
+
+      if (res.success) {
+        showUploadMsg('success', `✅ تم رفع "${res.item.title}" بنجاح!`);
+        resetUploadForm();
+        loadAdminContent();
+        loadAdminStats();
+        Toast.success('تم رفع المحتوى بنجاح');
+      } else {
+        showUploadMsg('error', res.error || 'فشل الرفع');
+      }
+    } catch {
+      showUploadMsg('error', 'فشل الاتصال بالخادم');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = '📤 رفع المحتوى';
+      setTimeout(() => {
+        progressEl.style.display = 'none';
+        progressBar.style.width  = '0%';
+      }, 1000);
+    }
+  }
+
+  function showUploadMsg(type, msg) {
+    const el = document.getElementById(`upload-${type}`);
+    el.textContent = msg;
+    el.style.display = 'block';
+    setTimeout(() => { el.style.display = 'none'; }, 4000);
+    // Hide the other
+    document.getElementById(type === 'error' ? 'upload-success' : 'upload-error').style.display = 'none';
+  }
+
+  function resetUploadForm() {
+    ['up-title','up-desc'].forEach(id => document.getElementById(id).value = '');
+    ['up-type','up-category'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('up-file').value = '';
+    document.getElementById('drop-text').textContent     = 'انقر أو اسحب ملفاً هنا';
+    document.getElementById('file-name-display').textContent = '';
+  }
+
+  // ─── Load Content Table ────────────────────────────────
+  async function loadAdminContent() {
+    const typeFilter = document.getElementById('admin-filter-type')?.value || '';
+    const url = typeFilter ? `/api/content?type=${typeFilter}` : '/api/content';
+    const tableEl = document.getElementById('admin-content-table');
+
+    tableEl.innerHTML = `<div class="loading-overlay"><div class="spinner spinner-lg"></div></div>`;
+
+    try {
+      const data = await API.get(url);
+
+      if (!data.length) {
+        tableEl.innerHTML = `<div class="empty-state">
+          <span class="icon">📭</span><p>لا يوجد محتوى</p>
+        </div>`;
+        return;
+      }
+
+      const typeMap = { summary:'ملخص', tip:'نصيحة', method:'طريقة دراسة' };
+      const catMap  = { scientific:'علمي', literary:'أدبي', general:'عام' };
+
+      tableEl.innerHTML = `
+        <div style="overflow-x:auto;">
+          <table class="content-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>العنوان</th>
+                <th>النوع</th>
+                <th>التخصص</th>
+                <th>التقييم</th>
+                <th>التحميلات</th>
+                <th>التاريخ</th>
+                <th>الإجراءات</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${data.map((item, idx) => `
+                <tr>
+                  <td style="color:var(--text-muted)">${idx + 1}</td>
+                  <td>
+                    <div style="font-weight:600;color:var(--text-primary);font-size:0.875rem;">
+                      ${escapeHtml(item.title)}
+                    </div>
+                    ${item.file
+                      ? `<div style="font-size:0.75rem;color:var(--accent-light);margin-top:2px;">📎 ${item.file.split('/').pop()}</div>`
+                      : '<div style="font-size:0.75rem;color:var(--text-muted);">لا يوجد ملف</div>'
+                    }
+                  </td>
+                  <td><span class="card-type-badge badge-${item.type === 'summary' ? 'summary' : item.type === 'tip' ? 'tip' : 'method'}">${typeMap[item.type] || item.type}</span></td>
+                  <td><span class="card-type-badge badge-${item.category}">${catMap[item.category] || item.category}</span></td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:0.3rem;direction:ltr;">
+                      <span style="color:var(--gold);">★</span>
+                      <span>${item.rating}</span>
+                      <span style="color:var(--text-muted);font-size:0.75rem;">(${item.ratingCount})</span>
+                    </div>
+                  </td>
+                  <td>⬇️ ${item.downloads}</td>
+                  <td style="font-size:0.78rem;color:var(--text-muted);">${formatDate(item.uploadedAt)}</td>
+                  <td>
+                    <button class="btn btn-danger btn-sm"
+                            onclick="confirmDelete(${item.id}, '${escapeHtml(item.title)}')">
+                      🗑️ حذف
+                    </button>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    } catch {
+      tableEl.innerHTML = `<div class="empty-state"><span class="icon">❌</span><p>فشل تحميل البيانات</p></div>`;
+    }
+  }
+
+  // ─── Load Stats ────────────────────────────────────────
+  async function loadAdminStats() {
+    try {
+      const data = await API.get('/api/content');
+      const summaries  = data.filter(d => d.type === 'summary').length;
+      const tips       = data.filter(d => d.type === 'tip').length;
+      const methods    = data.filter(d => d.type === 'method').length;
+      const scientific = data.filter(d => d.category === 'scientific').length;
+      const literary   = data.filter(d => d.category === 'literary').length;
+      const downloads  = data.reduce((a, b) => a + b.downloads, 0);
+      const withFiles  = data.filter(d => d.file).length;
+
+      document.getElementById('total-content').textContent   = data.length;
+      document.getElementById('total-downloads').textContent = downloads;
+
+      const statsColors = ['var(--accent)','var(--success)','var(--gold)','#a78bfa','#f472b6','#34d399','var(--accent-light)'];
+      const statsData = [
+        { label: 'إجمالي المحتوى', value: data.length, icon: '📚' },
+        { label: 'الملخصات', value: summaries, icon: '📄' },
+        { label: 'النصائح', value: tips, icon: '💡' },
+        { label: 'طرق الدراسة', value: methods, icon: '🧠' },
+        { label: 'التخصص العلمي', value: scientific, icon: '🔬' },
+        { label: 'التخصص الأدبي', value: literary, icon: '📖' },
+        { label: 'إجمالي التحميلات', value: downloads, icon: '⬇️' },
+        { label: 'ملفات مرفوعة', value: withFiles, icon: '📎' },
+      ];
+
+      document.getElementById('stats-grid').innerHTML = statsData.map((s, i) => `
+        <div style="background:var(--bg-secondary);border:1px solid var(--border);
+                    border-radius:var(--radius-md);padding:1.25rem;text-align:center;">
+          <div style="font-size:1.5rem;margin-bottom:0.5rem;">${s.icon}</div>
+          <div style="font-size:1.75rem;font-weight:800;color:${statsColors[i % statsColors.length]};">${s.value}</div>
+          <div style="font-size:0.78rem;color:var(--text-muted);margin-top:0.25rem;">${s.label}</div>
+        </div>
+      `).join('');
+    } catch {}
+  }
+
+  // ─── Logout ────────────────────────────────────────────
+  function logout() {
+    if (!confirm('هل تريد تسجيل الخروج؟')) return;
+    Auth.removeToken();
+    Toast.info('تم تسجيل الخروج');
+    setTimeout(() => window.location.href = 'index.html', 800);
+  }
+</script>
+</body>
+</html>

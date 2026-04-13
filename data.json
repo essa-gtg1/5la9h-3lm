@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "title": "ملخص الفيزياء - الفصل الأول",
+    "description": "ملخص شامل لمادة الفيزياء يغطي الحركة والقوى والطاقة مع أمثلة محلولة",
+    "type": "summary",
+    "category": "scientific",
+    "file": null,
+    "rating": 4,
+    "ratingCount": 10,
+    "downloads": 45,
+    "uploadedAt": "2025-01-01T10:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "title": "ملخص الأدب العربي - الشعر الجاهلي",
+    "description": "ملخص مفصل للشعر الجاهلي وأبرز شعرائه ومميزاته الأسلوبية",
+    "type": "summary",
+    "category": "literary",
+    "file": null,
+    "rating": 5,
+    "ratingCount": 8,
+    "downloads": 32,
+    "uploadedAt": "2025-01-02T10:00:00.000Z"
+  },
+  {
+    "id": 3,
+    "title": "نصيحة: كيف تنظم وقتك للمراجعة؟",
+    "description": "خطة مدروسة لتنظيم وقت المراجعة قبل الاختبارات النهائية مع جداول زمنية جاهزة",
+    "type": "tip",
+    "category": "general",
+    "file": null,
+    "rating": 5,
+    "ratingCount": 15,
+    "downloads": 0,
+    "uploadedAt": "2025-01-03T10:00:00.000Z"
+  },
+  {
+    "id": 4,
+    "title": "طريقة بومودورو في الدراسة",
+    "description": "تعرف على تقنية بومودورو الفعالة وكيف تساعدك على التركيز وتجنب الإرهاق الذهني",
+    "type": "method",
+    "category": "general",
+    "file": null,
+    "rating": 4,
+    "ratingCount": 12,
+    "downloads": 0,
+    "uploadedAt": "2025-01-04T10:00:00.000Z"
+  },
+  {
+    "id": 5,
+    "title": "ملخص الكيمياء - التفاعلات الكيميائية",
+    "description": "شرح مبسط للتفاعلات الكيميائية الأساسية مع معادلات موزونة وأمثلة تطبيقية",
+    "type": "summary",
+    "category": "scientific",
+    "file": null,
+    "rating": 4,
+    "ratingCount": 7,
+    "downloads": 28,
+    "uploadedAt": "2025-01-05T10:00:00.000Z"
+  },
+  {
+    "id": 6,
+    "title": "نصيحة: أسرار النجاح في الاختبارات",
+    "description": "10 نصائح ذهبية من طلاب متفوقين ساعدتهم على الحصول على أعلى الدرجات في الثانوية العامة",
+    "type": "tip",
+    "category": "general",
+    "file": null,
+    "rating": 5,
+    "ratingCount": 20,
+    "downloads": 0,
+    "uploadedAt": "2025-01-06T10:00:00.000Z"
+  },
+  {
+    "id": 7,
+    "title": "12",
+    "description": "12",
+    "type": "summary",
+    "category": "scientific",
+    "file": "uploads/1776101746819-ssss.gif",
+    "rating": 5,
+    "ratingCount": 1,
+    "downloads": 1,
+    "uploadedAt": "2026-04-13T17:35:46.868Z"
+  }
+]

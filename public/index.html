@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>مـبـادرة خـلاصــه عـلـم | سلطنة عُمان</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- ─── Navbar ─────────────────────────────────────── -->
+<nav class="navbar">
+  <div class="navbar-brand">
+    <div class="brand-icon">🎓</div>
+    <span>مـبـادرة خـلاصــه عـلـم</span>
+  </div>
+  <ul class="navbar-nav" id="main-nav">
+    <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="summaries.html">الملخصات</a></li>
+    <li><a href="tips.html">النصائح</a></li>
+    <li><a href="methods.html">طرق الدراسة</a></li>
+  </ul>
+  <div class="navbar-actions">
+    <a href="admin.html" class="admin-link" id="admin-nav-link" style="display:none">⚙️ الإدارة</a>
+    <a href="login.html" class="btn btn-secondary btn-sm" id="login-btn">تسجيل الدخول</a>
+    <button class="theme-toggle" title="تبديل المظهر">☀️</button>
+    <button class="nav-toggle" aria-label="القائمة">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+
+  <!-- ─── Hero ────────────────────────────────────────── -->
+  <section class="hero container">
+    <div class="hero-badge">🇴🇲 سلطنة عُمان — التعليم الثانوي</div>
+    <h1>مـبـادرة خـلاصــه عـلـم <br/>للصف الثاني عشر</h1>
+    <p>ملخصات، نصائح، وطرق دراسة فعّالة — كل ما تحتاجه للتفوق في الثانوية العامة</p>
+    <div class="hero-actions">
+      <a href="summaries.html" class="btn btn-primary btn-lg">📚 استعرض الملخصات</a>
+      <a href="tips.html" class="btn btn-secondary btn-lg">💡 نصائح الدراسة</a>
+    </div>
+  </section>
+
+  <!-- ─── Stats ────────────────────────────────────────── -->
+  <div class="container">
+    <div class="stats-strip" id="stats-strip">
+      <div class="stat-item">
+        <span class="stat-number" id="stat-summaries">—</span>
+        <span class="stat-label">ملخص متاح</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" id="stat-tips">—</span>
+        <span class="stat-label">نصيحة مفيدة</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" id="stat-downloads">—</span>
+        <span class="stat-label">تحميل</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" id="stat-methods">—</span>
+        <span class="stat-label">طريقة دراسة</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container page-content">
+
+    <!-- ─── Latest Summaries ─────────────────────────── -->
+    <section style="margin-bottom:3rem;">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="icon">📄</span>
+          أحدث الملخصات
+        </h2>
+        <a href="summaries.html" class="btn btn-secondary btn-sm">عرض الكل ←</a>
+      </div>
+      <div class="cards-grid stagger" id="latest-summaries">
+        <div class="loading-overlay">
+          <div class="spinner spinner-lg"></div>
+          <p>جاري التحميل...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Latest Tips ───────────────────────────────── -->
+    <section>
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="icon">💡</span>
+          نصائح مميزة
+        </h2>
+        <a href="tips.html" class="btn btn-secondary btn-sm">عرض الكل ←</a>
+      </div>
+      <div class="cards-grid stagger" id="latest-tips">
+        <div class="loading-overlay">
+          <div class="spinner spinner-lg"></div>
+          <p>جاري التحميل...</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ─── Footer ──────────────────────────────────────── -->
+  <footer class="footer">
+    <p>© 2025 مـبـادرة خـلاصــه عـلـم — سلطنة عُمان 🇴🇲</p>
+  </footer>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+  // ─── Home page specific logic ──────────────────────────
+  async function loadHomeContent() {
+    try {
+      const data = await API.get('/api/content');
+
+      // Stats
+      const summaries  = data.filter(d => d.type === 'summary');
+      const tips       = data.filter(d => d.type === 'tip');
+      const methods    = data.filter(d => d.type === 'method');
+      const totalDown  = data.reduce((a, b) => a + b.downloads, 0);
+
+      document.getElementById('stat-summaries').textContent = summaries.length;
+      document.getElementById('stat-tips').textContent      = tips.length;
+      document.getElementById('stat-downloads').textContent = totalDown;
+      document.getElementById('stat-methods').textContent   = methods.length;
+
+      // Latest 3 summaries
+      const latestSummEl = document.getElementById('latest-summaries');
+      const latestSum = summaries.slice(0, 3);
+      if (latestSum.length) {
+        latestSummEl.innerHTML = latestSum.map(i => renderCard(i)).join('');
+      } else {
+        latestSummEl.innerHTML = `<div class="empty-state"><span class="icon">📭</span><p>لا توجد ملخصات بعد</p></div>`;
+      }
+
+      // Latest 3 tips
+      const latestTipsEl = document.getElementById('latest-tips');
+      const latestTips = tips.slice(0, 3);
+      if (latestTips.length) {
+        latestTipsEl.innerHTML = latestTips.map(i => renderCard(i)).join('');
+      } else {
+        latestTipsEl.innerHTML = `<div class="empty-state"><span class="icon">📭</span><p>لا توجد نصائح بعد</p></div>`;
+      }
+
+      // Update login btn if logged in
+      if (Auth.isLoggedIn()) {
+        const loginBtn = document.getElementById('login-btn');
+        if (loginBtn) { loginBtn.textContent = '🚪 خروج'; loginBtn.onclick = logout; }
+      }
+
+    } catch (err) {
+      console.error(err);
+      Toast.error('فشل تحميل المحتوى');
+    }
+  }
+
+  function logout() {
+    Auth.removeToken();
+    Toast.info('تم تسجيل الخروج');
+    setTimeout(() => location.reload(), 800);
+  }
+
+  document.addEventListener('DOMContentLoaded', loadHomeContent);
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>النصائح | مـبـادرة خـلاصــه عـلـم</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-brand">
+    <div class="brand-icon">🎓</div>
+    <span>مـبـادرة خـلاصــه عـلـم</span>
+  </div>
+  <ul class="navbar-nav" id="main-nav">
+    <li><a href="index.html">الرئيسية</a></li>
+    <li><a href="summaries.html">الملخصات</a></li>
+    <li><a href="tips.html">النصائح</a></li>
+    <li><a href="methods.html">طرق الدراسة</a></li>
+  </ul>
+  <div class="navbar-actions">
+    <a href="admin.html" class="admin-link" id="admin-nav-link" style="display:none">⚙️ الإدارة</a>
+    <button class="theme-toggle" title="تبديل المظهر">☀️</button>
+    <button class="nav-toggle" aria-label="القائمة">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+  <div class="container">
+    <div class="page-header">
+      <h1>💡 نصائح الدراسة</h1>
+      <p>نصائح ذهبية من طلاب متفوقين وخبراء التعليم</p>
+    </div>
+
+    <div class="filter-bar">
+      <div class="search-input-wrap">
+        <span class="icon">🔍</span>
+        <input type="text" class="search-input" id="tip-search" placeholder="ابحث في النصائح..."/>
+      </div>
+    </div>
+
+    <div class="cards-grid stagger" id="tips-grid">
+      <div class="loading-overlay">
+        <div class="spinner spinner-lg"></div>
+        <p>جاري التحميل...</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>© 2025 مـبـادرة خـلاصــه عـلـم — سلطنة عُمان 🇴🇲</p>
+  </footer>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+  let allTips = [];
+
+  async function loadTips() {
+    try {
+      allTips = await API.get('/api/content?type=tip');
+      renderTips();
+    } catch { Toast.error('فشل تحميل النصائح'); }
+  }
+
+  function renderTips() {
+    const search  = document.getElementById('tip-search').value.trim().toLowerCase();
+    const isAdmin = Auth.isLoggedIn();
+    let items = [...allTips];
+    if (search) items = items.filter(i =>
+      i.title.toLowerCase().includes(search) || i.description.toLowerCase().includes(search)
+    );
+
+    const grid = document.getElementById('tips-grid');
+    if (!items.length) {
+      grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">
+        <span class="icon">💭</span><p>لا توجد نصائح حالياً</p>
+      </div>`;
+      return;
+    }
+    grid.innerHTML = items.map(i => renderCard(i, isAdmin)).join('');
+  }
+
+  document.getElementById('tip-search')?.addEventListener('input', renderTips);
+  document.addEventListener('DOMContentLoaded', loadTips);
+</script>
+</body>
+</html>
